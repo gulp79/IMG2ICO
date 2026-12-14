@@ -1,4 +1,4 @@
-# Image to ICO Converter (PNG2ICO Web)
+# Image to ICO Converter (IMG2ICO Web)
 
 A static, client-side image-to-ICO converter. Drop an image, choose the icon sizes, and download a multi-size `.ico` file. Decoding, resizing, and ICO encoding run entirely in the browser: files are never uploaded.
 
@@ -77,14 +77,14 @@ The site is published with **GitHub Pages** on the custom domain `img2ico.pulcit
 
 - Every push to `main` triggers `.github/workflows/deploy-pages.yml`: `npm ci`, type check, tests, build, `dist/index.html` is copied to `dist/404.html` so client-side routes survive a refresh, then `dist/` is deployed.
 - `public/CNAME` pins the custom domain and `public/.nojekyll` disables Jekyll; both are copied into `dist/` by Vite.
-- One-time setup: set **Settings → Pages → Source** to *GitHub Actions*, enter the custom domain, and point the DNS record `png2ico` (CNAME) to `gulp79.github.io`.
+- One-time setup: set **Settings → Pages → Source** to *GitHub Actions*, enter the custom domain, and point the DNS record `img2ico` (CNAME) to `gulp79.github.io`.
 - `base` in `vite.config.ts` is `/` because the custom domain serves the site from its root. Publishing instead under `https://gulp79.github.io/IMG2ICO/` would require `base: '/IMG2ICO/'` and router adjustments.
 
 Pull requests are validated by `.github/workflows/ci.yml` (install, type check, tests, build), which never deploys.
 
 ### nginx fallback
 
-The site can still be served by nginx from `/usr/share/nginx/html/png2ico` (the legacy vhost was `png2ico.pulcitopi.qzz.io`) with `try_files $uri $uri/ /index.html`. Do not point the same hostname at both nginx and GitHub Pages.
+The site can still be served by nginx from `/usr/share/nginx/html/img2ico` with `try_files $uri $uri/ /index.html`. Do not point the same hostname at both nginx and GitHub Pages.
 
 ```sh
 npm ci
@@ -92,10 +92,10 @@ npm run typecheck
 npm run build
 
 # Back up the current release, then copy the build contents.
-cp -a /usr/share/nginx/html/png2ico "/usr/share/nginx/html/png2ico.backup-$(date +%Y%m%d-%H%M%S)"
-install -d /usr/share/nginx/html/png2ico
-cp -a dist/. /usr/share/nginx/html/png2ico/
-chown -R nginx:nginx /usr/share/nginx/html/png2ico
+cp -a /usr/share/nginx/html/img2ico "/usr/share/nginx/html/img2ico.backup-$(date +%Y%m%d-%H%M%S)"
+install -d /usr/share/nginx/html/img2ico
+cp -a dist/. /usr/share/nginx/html/img2ico/
+chown -R nginx:nginx /usr/share/nginx/html/img2ico
 ```
 
 ## Project structure
@@ -143,7 +143,7 @@ Conversion happens locally in the browser. No image data is sent to a server, an
 
 ## Releasing
 
-Publishing a GitHub release triggers `.github/workflows/build.yml`, which runs the type check, the tests, and the production build, then attaches `png2ico-web-<tag>.zip` (the contents of `dist/`) to that release. Regular pushes to `main` are deployed to GitHub Pages by `deploy-pages.yml`.
+Publishing a GitHub release triggers `.github/workflows/build.yml`, which runs the type check, the tests, and the production build, then attaches `img2ico-web-<tag>.zip` (the contents of `dist/`) to that release. Regular pushes to `main` are deployed to GitHub Pages by `deploy-pages.yml`.
 
 ## Author
 

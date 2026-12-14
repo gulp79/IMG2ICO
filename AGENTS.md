@@ -1,4 +1,4 @@
-# AGENTS.md — Image to ICO Converter (PNG2ICO Web)
+# AGENTS.md — Image to ICO Converter (IMG2ICO Web)
 
 Instructions for AI assistants working on this repository. The global rules in `/root/.config/opencode/AGENTS.md` still apply and take precedence, including explicit confirmation before changing files, services, nginx, or deployments.
 
@@ -97,9 +97,9 @@ Primary: **GitHub Pages** with the custom domain `img2ico.pulcitopi.qzz.io`.
 - `.github/workflows/deploy-pages.yml` runs on every push to `main` (and manually): `npm ci`, type check, tests, build, copies `dist/index.html` to `dist/404.html` (SPA fallback), then publishes `dist/` through `actions/deploy-pages`.
 - `public/CNAME` pins the custom domain; `public/.nojekyll` disables Jekyll processing. Both must stay in `public/` so they land in `dist/`.
 - `base: '/'` in `vite.config.ts` matches the custom-domain root. A project site on `gulp79.github.io/IMG2ICO/` would require `base: '/IMG2ICO/'` plus router changes.
-- Required repository/DNS setup: Pages source = "GitHub Actions", custom domain configured in repository settings, and a CNAME DNS record `png2ico` → `gulp79.github.io`.
+- Required repository/DNS setup: Pages source = "GitHub Actions", custom domain configured in repository settings, and a CNAME DNS record `img2ico` → `gulp79.github.io`.
 
-Legacy: nginx still works as a fallback (`/etc/nginx/conf.d/pulcitopi.qzz.io.conf`, document root `/usr/share/nginx/html/png2ico`, `try_files $uri $uri/ /index.html`). Do not run both behind the same hostname: move the DNS record to GitHub Pages or remove the vhost.
+Legacy: nginx still works as a fallback (`/etc/nginx/conf.d/pulcitopi.qzz.io.conf`, document root `/usr/share/nginx/html/img2ico`, `try_files $uri $uri/ /index.html`). Do not run both behind the same hostname: move the DNS record to GitHub Pages or remove the vhost.
 
 - Manual nginx flow: `npm run typecheck && npm run build`, then copy the **contents** of `dist/` into the document root. Never modify nginx, certificates, or the document root without explicit confirmation and a timestamped backup.
 - After a deploy, verify: index and assets load, no console errors, conversion and download work for at least one raster format and one SVG.

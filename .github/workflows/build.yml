@@ -46,19 +46,19 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          (cd dist && zip -r "../png2ico-web-${TAG}.zip" .)
-          ls -lh "png2ico-web-${TAG}.zip"
+          (cd dist && zip -r "../img2ico-web-${TAG}.zip" .)
+          ls -lh "img2ico-web-${TAG}.zip"
 
       - name: Upload archive to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "${TAG}" "png2ico-web-${TAG}.zip" --clobber
+        run: gh release upload "${TAG}" "img2ico-web-${TAG}.zip" --clobber
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v7
         with:
-          name: png2ico-web-${{ github.event.release.tag_name }}
-          path: png2ico-web-${{ github.event.release.tag_name }}.zip
+          name: img2ico-web-${{ github.event.release.tag_name }}
+          path: img2ico-web-${{ github.event.release.tag_name }}.zip
           if-no-files-found: error
           retention-days: 14

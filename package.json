@@ -1,5 +1,5 @@
 {
-  "name": "png2ico-web",
+  "name": "img2ico-web",
   "private": true,
   "version": "0.0.0",
   "description": "Client-side image to ICO converter for PNG, JPEG, WebP, AVIF, JPEG XL, GIF, BMP and SVG.",
