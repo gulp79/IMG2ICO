@@ -9,7 +9,7 @@ A static single-page app that converts images to ICO **entirely in the browser**
 - **Stack:** Vite 5, React 19, TypeScript, Tailwind CSS 3, shadcn/ui (Radix), React Router, Vitest.
 - **Origin:** scaffolded from a shadcn/ui + Vite template; no vendor tagging tooling remains.
 - **Language:** all repository files, documentation, comments, and UI copy are in English. Keep them that way.
-- **Live site:** `https://png2ico.pulcitopi.qzz.io`
+- **Live site:** `https://img2ico.pulcitopi.qzz.io`
 
 ## Structure
 
@@ -92,7 +92,7 @@ A green `vite build` does **not** prove the code type-checks. Run `npm run typec
 
 ## Deployment
 
-Primary: **GitHub Pages** with the custom domain `png2ico.pulcitopi.qzz.io`.
+Primary: **GitHub Pages** with the custom domain `img2ico.pulcitopi.qzz.io`.
 
 - `.github/workflows/deploy-pages.yml` runs on every push to `main` (and manually): `npm ci`, type check, tests, build, copies `dist/index.html` to `dist/404.html` (SPA fallback), then publishes `dist/` through `actions/deploy-pages`.
 - `public/CNAME` pins the custom domain; `public/.nojekyll` disables Jekyll processing. Both must stay in `public/` so they land in `dist/`.

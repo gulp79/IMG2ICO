@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "description": "Client-side image to ICO converter for PNG, JPEG, WebP, AVIF, JPEG XL, GIF, BMP and SVG.",
   "author": "gulp79 (https://github.com/gulp79)",
-  "homepage": "https://png2ico.pulcitopi.qzz.io",
+  "homepage": "https://img2ico.pulcitopi.qzz.io",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gulp79/IMG2ICO.git"

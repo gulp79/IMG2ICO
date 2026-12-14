@@ -2,7 +2,7 @@
 
 A static, client-side image-to-ICO converter. Drop an image, choose the icon sizes, and download a multi-size `.ico` file. Decoding, resizing, and ICO encoding run entirely in the browser: files are never uploaded.
 
-**Live:** <https://png2ico.pulcitopi.qzz.io>
+**Live:** <https://img2ico.pulcitopi.qzz.io>
 **Repository:** <https://github.com/gulp79/IMG2ICO>
 
 ## Features
@@ -73,7 +73,7 @@ docker run --rm -v "$PWD":/app -w /app node:20-alpine sh -c "npm ci && npm run t
 
 ## Deployment
 
-The site is published with **GitHub Pages** on the custom domain `png2ico.pulcitopi.qzz.io`.
+The site is published with **GitHub Pages** on the custom domain `img2ico.pulcitopi.qzz.io`.
 
 - Every push to `main` triggers `.github/workflows/deploy-pages.yml`: `npm ci`, type check, tests, build, `dist/index.html` is copied to `dist/404.html` so client-side routes survive a refresh, then `dist/` is deployed.
 - `public/CNAME` pins the custom domain and `public/.nojekyll` disables Jekyll; both are copied into `dist/` by Vite.
@@ -84,7 +84,7 @@ Pull requests are validated by `.github/workflows/ci.yml` (install, type check, 
 
 ### nginx fallback
 
-The site can still be served by nginx from `/usr/share/nginx/html/png2ico` for `png2ico.pulcitopi.qzz.io` with `try_files $uri $uri/ /index.html`. Do not point the same hostname at both nginx and GitHub Pages.
+The site can still be served by nginx from `/usr/share/nginx/html/png2ico` (the legacy vhost was `png2ico.pulcitopi.qzz.io`) with `try_files $uri $uri/ /index.html`. Do not point the same hostname at both nginx and GitHub Pages.
 
 ```sh
 npm ci
