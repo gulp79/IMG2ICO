@@ -6,7 +6,7 @@ Instructions for AI assistants working on this repository. The global rules in `
 
 A static single-page app that converts images to ICO **entirely in the browser**. There is no backend, no upload, and no telemetry: user files never leave the client. This is a product requirement, not an implementation detail. Do not add server-side conversion, analytics, or remote assets without an explicit request.
 
-- **Stack:** Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui (Radix), React Router, Vitest.
+- **Stack:** Vite 5, React 19, TypeScript, Tailwind CSS 3, shadcn/ui (Radix), React Router, Vitest.
 - **Origin:** scaffolded from a shadcn/ui + Vite template; no vendor tagging tooling remains.
 - **Language:** all repository files, documentation, comments, and UI copy are in English. Keep them that way.
 - **Live site:** `https://png2ico.pulcitopi.qzz.io`
@@ -30,6 +30,8 @@ src/
   test/                      # Vitest setup and tests
 public/                      # robots.txt, placeholder.svg
 .github/workflows/build.yml  # Release workflow (published release) -> zip attached to the release
+.github/workflows/ci.yml     # Pull request checks: install, typecheck, test, build
+.github/workflows/deploy-pages.yml  # Push to main -> GitHub Pages deployment
 .github/dependabot.yml       # Weekly npm and GitHub Actions updates
 ```
 
@@ -90,12 +92,16 @@ A green `vite build` does **not** prove the code type-checks. Run `npm run typec
 
 ## Deployment
 
-- nginx: `/etc/nginx/conf.d/pulcitopi.qzz.io.conf`, server `png2ico.pulcitopi.qzz.io`.
-- Document root: `/usr/share/nginx/html/png2ico` (owner `nginx:nginx`), SPA fallback `try_files $uri $uri/ /index.html`.
-- Flow: `npm run typecheck && npm run build`, then copy the **contents** of `dist/` into the document root. Do not copy `dist/` as a subdirectory.
-- Back up the previous release with a timestamp and preserve `nginx:nginx` ownership on the document root.
-- `base: '/'` in `vite.config.ts` matches the subdomain root; change it only if the deploy path changes.
-- Never modify nginx, certificates, or the document root without explicit confirmation and a timestamped backup.
+Primary: **GitHub Pages** with the custom domain `png2ico.pulcitopi.qzz.io`.
+
+- `.github/workflows/deploy-pages.yml` runs on every push to `main` (and manually): `npm ci`, type check, tests, build, copies `dist/index.html` to `dist/404.html` (SPA fallback), then publishes `dist/` through `actions/deploy-pages`.
+- `public/CNAME` pins the custom domain; `public/.nojekyll` disables Jekyll processing. Both must stay in `public/` so they land in `dist/`.
+- `base: '/'` in `vite.config.ts` matches the custom-domain root. A project site on `gulp79.github.io/IMG2ICO/` would require `base: '/IMG2ICO/'` plus router changes.
+- Required repository/DNS setup: Pages source = "GitHub Actions", custom domain configured in repository settings, and a CNAME DNS record `png2ico` → `gulp79.github.io`.
+
+Legacy: nginx still works as a fallback (`/etc/nginx/conf.d/pulcitopi.qzz.io.conf`, document root `/usr/share/nginx/html/png2ico`, `try_files $uri $uri/ /index.html`). Do not run both behind the same hostname: move the DNS record to GitHub Pages or remove the vhost.
+
+- Manual nginx flow: `npm run typecheck && npm run build`, then copy the **contents** of `dist/` into the document root. Never modify nginx, certificates, or the document root without explicit confirmation and a timestamped backup.
 - After a deploy, verify: index and assets load, no console errors, conversion and download work for at least one raster format and one SVG.
 
 ## Conventions
@@ -109,7 +115,7 @@ A green `vite build` does **not** prove the code type-checks. Run `npm run typec
 ## Known gaps (do not fix without a request)
 
 1. `index.html` has no favicon or social preview image; only `placeholder.svg` exists in `public/`.
-2. The GitHub Actions workflow runs only when a release is published and attaches a `dist/` zip to that release; there is no automatic deployment to nginx.
+2. The release workflow (`build.yml`) still only builds and attaches a `dist/` zip when a release is published; continuous delivery happens through `deploy-pages.yml` on `main`.
 3. There is no automated browser test for the canvas-based conversion pipeline.
 
 ## Verification checklist

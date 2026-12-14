@@ -41,7 +41,7 @@ The ICO layout follows the standard: a 6-byte header, one 16-byte directory entr
 
 ## Tech stack
 
-- Vite 5 + React 18 + TypeScript
+- Vite 5 + React 19 + TypeScript
 - Tailwind CSS 3 + shadcn/ui (Radix primitives)
 - React Router
 - Vitest + Testing Library (jsdom)
@@ -73,7 +73,18 @@ docker run --rm -v "$PWD":/app -w /app node:20-alpine sh -c "npm ci && npm run t
 
 ## Deployment
 
-The site is served by nginx as static files from `/usr/share/nginx/html/png2ico` for `png2ico.pulcitopi.qzz.io`. The server block uses `try_files $uri $uri/ /index.html` for SPA routing.
+The site is published with **GitHub Pages** on the custom domain `png2ico.pulcitopi.qzz.io`.
+
+- Every push to `main` triggers `.github/workflows/deploy-pages.yml`: `npm ci`, type check, tests, build, `dist/index.html` is copied to `dist/404.html` so client-side routes survive a refresh, then `dist/` is deployed.
+- `public/CNAME` pins the custom domain and `public/.nojekyll` disables Jekyll; both are copied into `dist/` by Vite.
+- One-time setup: set **Settings → Pages → Source** to *GitHub Actions*, enter the custom domain, and point the DNS record `png2ico` (CNAME) to `gulp79.github.io`.
+- `base` in `vite.config.ts` is `/` because the custom domain serves the site from its root. Publishing instead under `https://gulp79.github.io/IMG2ICO/` would require `base: '/IMG2ICO/'` and router adjustments.
+
+Pull requests are validated by `.github/workflows/ci.yml` (install, type check, tests, build), which never deploys.
+
+### nginx fallback
+
+The site can still be served by nginx from `/usr/share/nginx/html/png2ico` for `png2ico.pulcitopi.qzz.io` with `try_files $uri $uri/ /index.html`. Do not point the same hostname at both nginx and GitHub Pages.
 
 ```sh
 npm ci
@@ -86,8 +97,6 @@ install -d /usr/share/nginx/html/png2ico
 cp -a dist/. /usr/share/nginx/html/png2ico/
 chown -R nginx:nginx /usr/share/nginx/html/png2ico
 ```
-
-`base` in `vite.config.ts` is `/` because the site is served from the root of its subdomain. Change it only if the deploy path changes.
 
 ## Project structure
 
@@ -106,8 +115,10 @@ src/
     imageFormats.ts           # Supported formats, MIME/extension detection
     icoConverter.ts           # Image loading, canvas rendering, ICO encoding
   test/                       # Vitest setup and tests
-public/                       # Static assets (robots.txt, placeholder.svg)
+public/                       # Static assets (robots.txt, placeholder.svg, CNAME, .nojekyll)
 .github/workflows/build.yml   # Release workflow: builds and attaches the dist zip
+.github/workflows/ci.yml      # Pull request checks: install, typecheck, test, build
+.github/workflows/deploy-pages.yml  # Push to main: build and deploy to GitHub Pages
 .github/dependabot.yml        # Automated dependency updates
 ```
 
@@ -132,7 +143,7 @@ Conversion happens locally in the browser. No image data is sent to a server, an
 
 ## Releasing
 
-Publishing a GitHub release triggers `.github/workflows/build.yml`, which runs the type check, the tests, and the production build, then attaches `png2ico-web-<tag>.zip` (the contents of `dist/`) to that release. Nothing is published on regular pushes.
+Publishing a GitHub release triggers `.github/workflows/build.yml`, which runs the type check, the tests, and the production build, then attaches `png2ico-web-<tag>.zip` (the contents of `dist/`) to that release. Regular pushes to `main` are deployed to GitHub Pages by `deploy-pages.yml`.
 
 ## Author
 
